@@ -39,6 +39,27 @@ class DoublyLinkedList:
             newNode.prev=temp
             temp.next=newNode
 
+    def delete_begin(self: DoublyLinkedList)->None:
+        if self.is_empty():
+            print("List is Empty")
+            return
+        else:
+            assert self.head is not None
+            self.head=self.head.next
+
+    def delete_end(self: DoublyLinkedList)->None:
+        if self.is_empty():
+            print("List is empty")
+            return
+        else:
+            assert self.head is not None
+            temp: Node=self.head
+            while temp.next is not None:
+                temp=temp.next
+            assert temp.prev is not None
+            temp=temp.prev
+            temp.next=None
+
     def display(self: DoublyLinkedList)->None:
         if self.is_empty():
             print("List is Empty")
@@ -73,4 +94,10 @@ l1.insert_end(50)
 l1.display()
 l1.insert_begin(10)
 l1.insert_begin(20)
+l1.display()
+l1.display_rev()
+l1.delete_begin()
+l1.display()
+l1.delete_end()
+l1.delete_end()
 l1.display()
